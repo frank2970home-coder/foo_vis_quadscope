@@ -1,4 +1,3 @@
-cpp
 #include <SDK/foobar2000.h>
 
 DECLARE_COMPONENT_VERSION(

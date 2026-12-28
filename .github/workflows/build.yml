@@ -1,0 +1,39 @@
+name: Build foo_vis_quadscope
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download and extract foobar2000 SDK
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://foobar2000.org" -OutFile "sdk.7z"
+          7z x sdk.7z -osdk -y
+
+      - name: Configure CMake (64-bit)
+        run: cmake -B build -A x64
+
+      - name: Build Release DLL
+        run: cmake --build build --config Release
+
+      - name: Package .fb2k-component
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path package
+          Copy-Item "build\Release\foo_vis_quadscope.dll" "package\foo_vis_quadscope.dll"
+          Compress-Archive -Path "package\*" -DestinationPath "foo_vis_quadscope.zip" -Force
+          Rename-Item "foo_vis_quadscope.zip" "foo_vis_quadscope.fb2k-component"
+
+      - name: Upload Component Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: foo_vis_quadscope-x64
+          path: foo_vis_quadscope.fb2k-component

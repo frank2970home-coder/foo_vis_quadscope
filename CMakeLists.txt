@@ -4,7 +4,7 @@ project(foo_vis_quadscope LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_compile_definitions(UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX _CRT_SECURE_NO_WARNINGS)
+add_compile_definitions(UNICODE _UNICODE NOMINMAX _CRT_SECURE_NO_WARNINGS)
 
 file(GLOB PFC_SOURCES "sdk/pfc/*.cpp")
 file(GLOB SDK_SOURCES "sdk/foobar2000/SDK/*.cpp")

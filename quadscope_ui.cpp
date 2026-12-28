@@ -1,4 +1,3 @@
-cpp
 #include <SDK/foobar2000.h>
 #include <windows.h>
 #include <d2d1.h>

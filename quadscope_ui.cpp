@@ -239,8 +239,6 @@ private:
 
         m_rt->BeginDraw();
         m_rt->Clear(D2D1::ColorF(0.0f, 0.0f, 0.0f, 1.0f)); // Pure black background
-
-Use code with caution.
 D2D1_SIZE_F sz = m_rt->GetSize();
 float cx = sz.width * 0.5f;
 float cy = sz.height * 0.5f;

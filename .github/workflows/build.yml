@@ -15,7 +15,9 @@ jobs:
       - name: Download and extract foobar2000 SDK
         shell: pwsh
         run: |
-          Invoke-WebRequest -Uri "https://foobar2000.org" -OutFile "sdk.7z"
+          $domain = "https://www.foobar2000.org"
+          $file = "/files/SDK-2026-12-03.7z"
+          Invoke-WebRequest -Uri ($domain + $file) -OutFile "sdk.7z"
           7z x sdk.7z -osdk -y
 
       - name: Configure CMake (64-bit)
